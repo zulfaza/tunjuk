@@ -1,8 +1,14 @@
 :root {
-  --line: #e5e6ea;
-  --ink: oklch(0.18 0.0075 273);
-  --blue: #0965e6;
-  --link: #0753bf;
+  color-scheme: dark;
+  scroll-padding-top: 92px;
+  --background: #101115;
+  --surface: #141a23;
+  --raised: #192536;
+  --line: #2c394b;
+  --ink: #e5e6ea;
+  --muted: #abb6c7;
+  --blue: #83baff;
+  --link: #a6ccff;
   font:
     16px/1.55 system-ui,
     sans-serif;
@@ -14,7 +20,7 @@
 body {
   max-width: 1380px;
   margin: auto;
-  background: #fff;
+  background: var(--background);
 }
 header,
 footer,
@@ -25,13 +31,22 @@ nav,
   display: flex;
   align-items: center;
 }
-header,
 footer {
   padding: 22px 4%;
-  gap: 5%;
 }
 header {
-  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 16px;
+  z-index: 1;
+  width: min(92%, 900px);
+  margin: 16px auto 0;
+  padding: 12px clamp(14px, 2vw, 24px);
+  gap: 5%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgb(20 26 35 / 92%);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px #0003;
 }
 nav {
   gap: 28px;
@@ -80,7 +95,7 @@ h1 {
 }
 p,
 li {
-  color: #53535e;
+  color: var(--muted);
 }
 .intro p {
   max-width: 600px;
@@ -111,7 +126,7 @@ li {
 .actions .primary {
   background: var(--blue);
   border-color: var(--link);
-  color: white;
+  color: var(--background);
 }
 .actions .primary:hover {
   background: var(--link);
@@ -119,7 +134,9 @@ li {
 figure {
   margin: 0 4%;
   padding: clamp(18px, 4vw, 56px);
-  background: radial-gradient(#76b1fb 1px, transparent 1.2px) center / 16px 16px #bfddff;
+  background:
+    radial-gradient(#30445c 1px, transparent 1.2px) center / 20px 20px,
+    radial-gradient(ellipse, #203651, var(--background) 76%);
   border-radius: 24px;
 }
 tunjuk-demo {
@@ -130,8 +147,8 @@ tunjuk-demo {
   margin: auto;
   border-radius: 12px;
   box-shadow:
-    0 1px 4px #18181b26,
-    0 16px 32px -10px #192e5040;
+    0 0 0 1px #4874a8,
+    0 16px 32px -10px #0008;
 }
 section {
   padding: 56px 8%;

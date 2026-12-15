@@ -1,7 +1,7 @@
 :host {
   position: relative;
   overflow: hidden;
-  background: white;
+  background: var(--raised);
 }
 * {
   box-sizing: border-box;
@@ -18,8 +18,8 @@
   width: 900px;
   height: 500px;
   transform-origin: top left;
-  background: #f5f6fa;
-  color: #222333;
+  background: var(--surface);
+  color: var(--ink);
   font: 15px system-ui;
   overflow: hidden;
 }
@@ -35,16 +35,16 @@ button {
   align-items: center;
 }
 header {
-  background: white;
-  border-bottom: 1px solid #dedfe7;
+  background: var(--raised);
+  border-bottom: 1px solid var(--line);
   padding: 0 34px;
   gap: 30px;
   height: 66px;
-  color: #656677;
+  color: var(--muted);
   font-weight: 500;
 }
 strong {
-  color: #212234;
+  color: var(--ink);
   font-size: 20px;
   letter-spacing: -1px;
   margin-right: 20px;
@@ -54,7 +54,7 @@ header b {
 }
 i {
   margin-left: auto;
-  background: #e5f0ff;
+  background: #243c5b;
   color: var(--link);
   font: 600 13px/36px system-ui;
   border-radius: 50%;
@@ -70,8 +70,8 @@ i {
 }
 button {
   font: 500 14px system-ui;
-  border: 1px solid #d9dae2;
-  background: white;
+  border: 1px solid #455771;
+  background: var(--raised);
   border-radius: 7px;
   padding: 9px 15px;
   color: inherit;
@@ -82,9 +82,9 @@ button {
   gap: 34px;
 }
 article {
-  background: white;
+  background: var(--raised);
   border-radius: 12px;
-  border: 1px solid #dedfe7;
+  border: 1px solid var(--line);
   padding: 24px 24px 46px;
   flex: 1;
 }
@@ -101,7 +101,7 @@ article {
 }
 small {
   color: var(--link);
-  background: #e5f0ff;
+  background: #243c5b;
   font: 600 13px system-ui;
   padding: 3px 6px;
   letter-spacing: 0;
@@ -112,13 +112,13 @@ small {
   display: flex;
   height: 128px;
   align-items: end;
-  background: linear-gradient(#eeedf5 1px, transparent 1px) 0 0/100% 32px;
+  background: linear-gradient(#2c394b 1px, transparent 1px) 0 0/100% 32px;
   justify-content: space-around;
 }
 .chart span {
   position: relative;
   width: 8%;
-  background: #3485ff;
+  background: var(--blue);
   border-radius: 5px 5px 0 0;
 }
 .chart span::after {
@@ -128,7 +128,7 @@ small {
   width: 100%;
   text-align: center;
   font: 13px system-ui;
-  color: #67677b;
+  color: var(--muted);
 }
 [data-tag] {
   position: relative;
@@ -254,7 +254,7 @@ small {
   border: 1px dashed #ffffff24;
 }
 .shot {
-  background: white;
+  background: var(--raised);
 }
 .shot > [data-tag] {
   position: absolute;
@@ -263,7 +263,7 @@ small {
   transform: translate(-50%, -50%) scale(0.6);
   width: 128px;
   white-space: nowrap;
-  color: #222333;
+  color: var(--ink);
 }
 .shot > .chart {
   width: 350px;
