@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web Annotate</title>
+    <meta
+      name="description"
+      content="Annotate any web page and paste the result into your coding agent."
+    />
+    <style>
+      /* The same tokens as the extension's panel: square corners, gray on near-black. */
+      :root {
+        --bg: #141416;
+        --panel: #1b1b1e;
+        --raised: #232327;
+        --ink: #e4e4e7;
+        --sub: #9d9da6;
+        --line: #2e2e33;
+        --accent: #88baff;
+        --button: #c9c9ce;
+        --button-ink: #18181b;
+        --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/24px var(--font);
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 64px 16px 96px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        color: var(--sub);
+      }
+      h1 {
+        margin: 48px 0 16px;
+        font-size: clamp(32px, 6vw, 48px);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      .lead {
+        max-width: 600px;
+        margin: 0;
+        color: var(--sub);
+        font-size: 18px;
+        line-height: 28px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 32px;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        height: 40px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .button.primary {
+        background: var(--button);
+        border-color: var(--button);
+        color: var(--button-ink);
+      }
+      .button:hover {
+        background: var(--raised);
+      }
+      .button.primary:hover {
+        background: #b9b9bf;
+      }
+      h2 {
+        margin: 80px 0 24px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--sub);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+      }
+      .cell {
+        background: var(--panel);
+        padding: 20px;
+      }
+      .cell b {
+        display: block;
+        margin-bottom: 8px;
+      }
+      .cell p {
+        margin: 0;
+        color: var(--sub);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .num {
+        display: inline-grid;
+        place-items: center;
+        min-width: 22px;
+        height: 22px;
+        margin-bottom: 12px;
+        background: var(--button);
+        color: var(--button-ink);
+        font: 600 12px/1 var(--font);
+      }
+      ol {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--sub);
+      }
+      ol li {
+        margin-bottom: 8px;
+      }
+      code {
+        font: 14px var(--mono);
+        color: var(--ink);
+        background: var(--raised);
+        padding: 2px 6px;
+      }
+      footer {
+        margin-top: 80px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        color: var(--sub);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M3 4h18v13H9l-6 4z M8 9h8m-8 4h5" />
+        </svg>
+        Web Annotate
+      </header>
+
+      <h1>Point at the page. Tell your agent what to change.</h1>
+      <p class="lead">
+        A Chrome extension. Select elements or mark areas on any page, write a comment, and paste
+        the result into your coding agent: with the screenshot, the selector, the HTML, the styles
+        and the React source file.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="#install">Install</a>
+        <a class="button" href="#agents">Supported agents</a>
+      </div>
+
+      <h2>How it works</h2>
+      <div class="grid">
+        <div class="cell">
+          <span class="num">1</span>
+          <b>Select</b>
+          <p>Press Option+Shift+A. Click an element, or drag to mark an area. Shift adds more.</p>
+        </div>
+        <div class="cell">
+          <span class="num">2</span>
+          <b>Comment</b>
+          <p>
+            Write what should change. Add more annotations; each one gets a number and a screenshot.
+          </p>
+        </div>
+        <div class="cell">
+          <span class="num">3</span>
+          <b>Paste</b>
+          <p>
+            Click Copy, then paste into your agent. It gets the comments, the element details and
+            the screenshots.
+          </p>
+        </div>
+      </div>
+
+      <h2 id="agents">Supported agents</h2>
+      <div class="grid">
+        <div class="cell">
+          <b>T3 Code</b>
+          <p>Annotation chips and the screenshot, the same as T3's built-in browser.</p>
+        </div>
+        <div class="cell">
+          <b>Claude Code</b>
+          <p>A Markdown prompt. The screenshot is saved to disk, and the prompt gives its path.</p>
+        </div>
+        <div class="cell">
+          <b>Codex</b>
+          <p>A Markdown prompt. The screenshot is saved to disk, and the prompt gives its path.</p>
+        </div>
+        <div class="cell">
+          <b>opencode</b>
+          <p>A Markdown prompt. The screenshot is saved to disk, and the prompt gives its path.</p>
+        </div>
+      </div>
+
+      <h2 id="install">Install</h2>
+      <ol>
+        <li>Build the extension: <code>pnpm install</code>, then <code>pnpm build</code>.</li>
+        <li>Open <code>chrome://extensions</code> and turn on Developer mode.</li>
+        <li>Click Load unpacked and select <code>apps/chrome-extension/dist</code>.</li>
+        <li>Right-click the toolbar button, click Options, and select your agent.</li>
+      </ol>
+
+      <footer>Web Annotate. Works in Chrome 116 and later.</footer>
+    </main>
+  </body>
+</html>

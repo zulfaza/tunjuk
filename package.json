@@ -1,0 +1,16 @@
+{
+  "name": "web-annotate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.83.0"
+  },
+  "packageManager": "pnpm@10.12.3"
+}

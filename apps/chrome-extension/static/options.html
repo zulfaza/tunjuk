@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Web Annotate options</title>
+    <style>
+      /* The same tokens as the annotate panel (src/content.ts): a blue-grey surface, thin
+         translucent borders, small radii, and blue for the current choice. */
+      :root {
+        color-scheme: dark;
+        --bg: oklch(0.18 0.0075 273);
+        --ink: oklch(0.92 0.005 273);
+        --sub: oklch(0.74 0.014 273);
+        --line: oklch(0.64 0.02 273 / 0.16);
+        --line-strong: oklch(0.64 0.02 273 / 0.28);
+        --fill: oklch(0.74 0.014 273 / 0.06);
+        --fill-hover: oklch(0.74 0.014 273 / 0.12);
+        --accent: oklch(0.78 0.12 255);
+        --blue-fill: oklch(0.707 0.165 255 / 0.14);
+        --blue-line: oklch(0.81 0.105 252 / 0.3);
+        --r: 4px;
+        --r-lg: 6px;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      /* On the body, not the root: Chrome gives an extension page's body its own font size. */
+      body {
+        font:
+          14px/20px ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        letter-spacing: -0.01em;
+        margin: 0;
+        padding: 20px;
+        min-width: 320px;
+      }
+      /* The dialog in chrome://extensions is about this wide; a full tab keeps the same width. */
+      form {
+        max-width: 480px;
+      }
+      fieldset {
+        display: grid;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      legend {
+        margin-bottom: 12px;
+        padding: 0;
+        font-weight: 500;
+      }
+      .hint {
+        margin: -8px 0 12px;
+        color: var(--sub);
+        font-size: 13px;
+      }
+      label {
+        display: grid;
+        grid-template-columns: 32px 1fr auto;
+        column-gap: 12px;
+        align-items: center;
+        padding: 10px 12px;
+        border: 1px solid transparent;
+        border-radius: var(--r);
+        cursor: pointer;
+      }
+      label:hover {
+        background: var(--fill);
+      }
+      label:has(input:checked) {
+        background: var(--blue-fill);
+        border-color: var(--blue-line);
+      }
+      label:has(input:focus-visible) {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      /* The radio stays for the keyboard and screen readers; the check icon shows the choice. */
+      input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      /* Each logo sits on the same square tile, so marks of different shapes line up. */
+      .logo {
+        grid-row: 1 / span 2;
+        width: 32px;
+        height: 32px;
+        padding: 7px;
+        box-sizing: border-box;
+        object-fit: contain;
+        background: var(--fill);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+      }
+      .name {
+        font-weight: 500;
+      }
+      small {
+        grid-column: 2;
+        margin-top: 2px;
+        color: var(--sub);
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: normal;
+      }
+      svg {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        width: 14px;
+        height: 14px;
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        visibility: hidden;
+      }
+      label:has(input:checked) svg {
+        visibility: visible;
+      }
+      output {
+        display: block;
+        min-height: 16px;
+        margin-top: 12px;
+        color: var(--sub);
+        font-size: 12px;
+        line-height: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="settings">
+      <fieldset>
+        <legend>Copy annotations for</legend>
+        <p class="hint">You can also change this from the panel title.</p>
+        <!-- options.js adds one choice for each output. -->
+      </fieldset>
+      <output id="status" aria-live="polite"></output>
+    </form>
+    <script src="options.js"></script>
+  </body>
+</html>

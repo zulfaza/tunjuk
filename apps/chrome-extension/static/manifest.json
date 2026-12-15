@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Web Annotate",
+  "version": "0.1.0",
+  "description": "Annotate a page and copy the result for T3 Code, Claude Code, Codex or opencode.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "clipboardWrite", "storage", "downloads"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Annotate this page"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+A"
+      },
+      "description": "Annotate this page"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  }
+}
