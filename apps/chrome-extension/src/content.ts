@@ -338,10 +338,15 @@ button.agent.open > svg { rotate: 180deg; }
 .minimized .menu { top: auto; bottom: calc(100% + 6px); }
 .menu .item { display: flex; width: 100%; height: 30px; justify-content: flex-start; padding: 0 var(--s2);
   background: transparent; border-color: transparent; font-size: 13px; }
+/* Each logo sits on the same small tile, as on the options page. */
+.menu .logo { width: 20px; height: 20px; padding: 3px; flex: none; object-fit: contain;
+  background: var(--fill); border: 1px solid var(--line); border-radius: var(--r-sm); }
 .menu .item:hover, .menu .item:focus-visible { background: var(--fill-hover); outline: none; }
 .menu .item > svg { margin-left: auto; color: var(--accent); visibility: hidden; }
 .menu .item[aria-checked="true"] > svg { visibility: visible; }
 .menu .item.more { color: var(--sub); }
+/* Centers the 14px settings icon under the 20px logos. */
+.menu .item.more { padding-left: 11px; }
 .menu .item.more > svg { margin-left: 0; color: inherit; visibility: visible; }
 .menu hr { margin: var(--s1) 0; border: 0; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { button.agent > svg { transition: none; } }
@@ -717,7 +722,12 @@ function startSession(settings: Settings): () => void {
   agentButton.setAttribute("aria-haspopup", "menu");
   agentButton.setAttribute("aria-expanded", "false");
   const agentItems = OUTPUT_IDS.map((id) => {
-    const item = node("button", "item", OUTPUTS[id].name, icon("check"));
+    const logo = node("img", "logo");
+    // The manifest lists the logos as web-accessible, so the page loads them; `use_dynamic_url`
+    // keeps that from telling pages the extension is installed.
+    logo.src = chrome.runtime.getURL(OUTPUTS[id].icon);
+    logo.alt = "";
+    const item = node("button", "item", logo, OUTPUTS[id].name, icon("check"));
     item.type = "button";
     item.setAttribute("role", "menuitemradio");
     item.addEventListener("click", () => chooseOutput(id));

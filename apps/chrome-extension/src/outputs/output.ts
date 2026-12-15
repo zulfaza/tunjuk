@@ -33,8 +33,9 @@ export interface Output {
   /** One line for the options page: what the clipboard gets. */
   readonly description: string;
   /**
-   * The agent's logo for the options page: a path in the extension, under `static/agents/`. The
-   * logos come from T3 Code's model picker (`apps/mobile-nitro/src/features/modelPicker/icons`).
+   * The agent's logo for the options page and the panel's agent menu: a path in the extension,
+   * under `static/agents/` (web-accessible, see the manifest). The logos come from T3 Code's
+   * model picker (`apps/mobile-nitro/src/features/modelPicker/icons`).
    */
   readonly icon: string;
   /** Builds the clipboard item. Runs synchronously inside the user's click or key press. */
