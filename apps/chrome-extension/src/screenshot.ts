@@ -140,7 +140,7 @@ const blobToDataUrl = (blob: Blob) =>
  */
 export const saveScreenshot = Effect.fn("saveScreenshot")(function* (png: Blob) {
   const request: typeof SaveScreenshotRequest.Type = {
-    type: "web-annotate/save-screenshot",
+    type: "tunjuk/save-screenshot",
     dataUrl: yield* blobToDataUrl(png),
   };
   const response = parseSaveScreenshotResponse(

@@ -1,4 +1,4 @@
-# Web Annotate
+# Tunjuk
 
 A Chrome MV3 extension. It lets you annotate any page and paste the result into a coding agent: T3 Code (the same as T3's built-in browser annotation), Claude Code, Codex or opencode.
 
@@ -6,8 +6,8 @@ A Chrome MV3 extension. It lets you annotate any page and paste the result into 
 
 ```sh
 pnpm install                                   # at the repo root
-pnpm --filter @web-annotate/chrome-extension build   # writes dist/
-pnpm --filter @web-annotate/chrome-extension watch   # rebuilds on change
+pnpm --filter @tunjuk/chrome-extension build   # writes dist/
+pnpm --filter @tunjuk/chrome-extension watch   # rebuilds on change
 pnpm typecheck                                 # at the repo root
 pnpm fmt                                       # at the repo root
 ```
@@ -50,7 +50,7 @@ With several annotations you get one chip for each ("1. …", "2. …") and one 
 A terminal paste carries only text. Copy writes:
 
 - a Markdown prompt with the page, each comment and the details of each element (selector, React component and source file, HTML, styles);
-- the screenshot as a PNG in `Downloads/web-annotate/`. The prompt gives its absolute path, and the agent opens the file. The file is removed from Chrome's download list, but stays on disk.
+- the screenshot as a PNG in `Downloads/tunjuk/`. The prompt gives its absolute path, and the agent opens the file. The file is removed from Chrome's download list, but stays on disk.
 
 Press Cmd+V in the agent.
 

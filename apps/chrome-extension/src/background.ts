@@ -21,7 +21,7 @@ class CaptureError extends Data.TaggedError("CaptureError")<{ readonly reason: s
 class DownloadError extends Data.TaggedError("DownloadError")<{ readonly reason: string }> {}
 
 const DOWNLOAD_TIMEOUT = "15 seconds";
-const SCREENSHOT_FOLDER = "web-annotate";
+const SCREENSHOT_FOLDER = "tunjuk";
 
 const reasonOf = (cause: unknown): string =>
   cause instanceof Error ? cause.message : String(cause);
@@ -39,7 +39,7 @@ const inject = (tabId: number) => {
   return run({ target, files: ["pageWorld.js"], world: "MAIN" }).pipe(
     Effect.andThen(run({ target, files: ["content.js"] })),
     Effect.catchTag("InjectError", ({ cause }) =>
-      Effect.sync(() => console.warn("Web Annotate cannot run on this page.", cause)),
+      Effect.sync(() => console.warn("Tunjuk cannot run on this page.", cause)),
     ),
   );
 };
@@ -122,14 +122,14 @@ const handle = (
   windowId: number,
 ): Effect.Effect<CaptureResponse | SaveScreenshotResponse | OpenOptionsResponse> => {
   switch (request.type) {
-    case "web-annotate/capture-visible-tab":
+    case "tunjuk/capture-visible-tab":
       return captureVisibleTab(windowId).pipe(
         Effect.match({
           onSuccess: (dataUrl): CaptureResponse => ({ ok: true, dataUrl }),
           onFailure: ({ reason }): CaptureResponse => ({ ok: false, error: reason }),
         }),
       );
-    case "web-annotate/open-options":
+    case "tunjuk/open-options":
       return Effect.tryPromise(() => chrome.runtime.openOptionsPage()).pipe(
         Effect.match({
           onSuccess: (): OpenOptionsResponse => ({ ok: true }),
@@ -139,7 +139,7 @@ const handle = (
           }),
         }),
       );
-    case "web-annotate/save-screenshot":
+    case "tunjuk/save-screenshot":
       return saveScreenshot(request.dataUrl).pipe(
         Effect.match({
           onSuccess: (path): SaveScreenshotResponse => ({ ok: true, path }),

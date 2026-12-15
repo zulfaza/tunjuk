@@ -11,7 +11,7 @@ export const codexOutput: Output = {
   destination: "Codex",
   icon: "agents/codex.svg",
   description:
-    "A Markdown prompt. The screenshot is saved to Downloads/web-annotate and is on the clipboard for Ctrl+V.",
+    "A Markdown prompt. The screenshot is saved to Downloads/tunjuk and is on the clipboard for Ctrl+V.",
   copy: (request) => {
     const { text, note } = promptWithSavedScreenshot(request);
     return {

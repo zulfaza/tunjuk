@@ -1,5 +1,5 @@
 {
-  "name": "@web-annotate/chrome-extension",
+  "name": "@tunjuk/chrome-extension",
   "version": "0.1.0",
   "private": true,
   "type": "module",

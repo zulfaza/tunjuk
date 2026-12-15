@@ -1,6 +1,6 @@
 {
-  "name": "@web-annotate/website",
+  "name": "@tunjuk/website",
   "version": "0.1.0",
   "private": true,
-  "description": "The landing page: one static HTML file, no build step."
+  "description": "The static Tunjuk landing page."
 }

@@ -33,9 +33,9 @@ import {
   type Settings,
 } from "./settings.ts";
 
-const ACTIVE_SESSION = Symbol.for("web-annotate.session");
+const ACTIVE_SESSION = Symbol.for("tunjuk.session");
 /** The value of {@link ACTIVE_SESSION} while the settings load, before the overlay opens. */
-const STARTING = Symbol.for("web-annotate.starting");
+const STARTING = Symbol.for("tunjuk.starting");
 const Z_INDEX_MAX = "2147483647";
 const DRAG_THRESHOLD_PX = 4;
 const MIN_REGION_PX = 3;
@@ -323,7 +323,7 @@ const OVERLAY_CSS = `${TOKENS}
 header { display: flex; align-items: center; gap: var(--s2); padding: var(--s3) var(--s3) var(--s3) var(--s5);
   border-bottom: 1px solid var(--line); font-weight: 500; letter-spacing: -0.01em; flex: none; }
 .minimized header { border-bottom: 0; gap: var(--s3); }
-header > svg { width: 16px; height: 16px; color: var(--sub); }
+header > img { width: 16px; height: 16px; }
 /* The agent menu. The title is a quiet button; the menu opens below it, or above it when the
    panel is minimized to its bottom bar. */
 .agent-menu { position: relative; display: inline-flex; margin-left: calc(var(--s2) * -1); }
@@ -450,11 +450,10 @@ const TOAST_CSS = `${TOKENS}
 .toast.error { border-left-color: oklch(0.7 0.16 25); }
 `;
 
-// Lucide icons (lucide-react 0.564.0), the set T3 Code uses: message-square, copy, plus, x,
+// Lucide icons (lucide-react 0.564.0), the set T3 Code uses: copy, plus, x,
 // trash-2, minus, chevron-up, chevron-down, check, settings. Lucide draws copy with a <rect> and
 // settings with a <circle>; here each is the same shape as a path.
 const ICONS = {
-  note: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
   copy: "M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2",
   plus: "M5 12h14 M12 5v14",
   close: "M18 6 6 18 M6 6l12 12",
@@ -479,7 +478,7 @@ function icon(name: keyof typeof ICONS): SVGSVGElement {
 }
 
 function createHost(): { readonly host: HTMLElement; readonly root: ShadowRoot } {
-  const host = document.createElement("web-annotate-overlay");
+  const host = document.createElement("tunjuk-overlay");
   host.style.cssText = `position:fixed;inset:0;z-index:${Z_INDEX_MAX};pointer-events:none;`;
   const root = host.attachShadow({ mode: "closed" });
   return { host, root };
@@ -657,7 +656,7 @@ function startSession(settings: Settings): () => void {
     candidate !== host &&
     candidate !== document.documentElement &&
     candidate !== document.body &&
-    candidate.tagName !== "WEB-ANNOTATE-OVERLAY";
+    candidate.tagName !== "TUNJUK-OVERLAY";
   const pick = (point: Point) =>
     pickElementAtPoint(document, point, (candidate) => !isPageElement(candidate));
   const editingAnnotation = (): SavedAnnotation | null => {
@@ -759,10 +758,14 @@ function startSession(settings: Settings): () => void {
   agentButton.addEventListener("click", () => setMenuOpen(!menuOpen));
   const agent = node("span", "agent-menu", agentButton, menu);
 
+  const brand = node("img", "");
+  brand.src = chrome.runtime.getURL("icons/32.png");
+  brand.alt = "Tunjuk";
+  brand.draggable = false;
   const header = node(
     "header",
     "",
-    icon("note"),
+    brand,
     agent,
     count,
     copyButton,

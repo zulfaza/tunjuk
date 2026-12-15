@@ -13,18 +13,18 @@ const PngDataUrl = Schema.String.check(Schema.isStartingWith("data:image/png;bas
 // ---- content script ⇄ background (chrome.runtime) ----
 
 export const CaptureRequest = Schema.Struct({
-  type: Schema.Literal("web-annotate/capture-visible-tab"),
+  type: Schema.Literal("tunjuk/capture-visible-tab"),
 });
 
 /** Saves a PNG to the Downloads folder, so an agent in a terminal can read it by its path. */
 export const SaveScreenshotRequest = Schema.Struct({
-  type: Schema.Literal("web-annotate/save-screenshot"),
+  type: Schema.Literal("tunjuk/save-screenshot"),
   dataUrl: PngDataUrl,
 });
 
 /** Opens the options page; a content script cannot open it itself. */
 export const OpenOptionsRequest = Schema.Struct({
-  type: Schema.Literal("web-annotate/open-options"),
+  type: Schema.Literal("tunjuk/open-options"),
 });
 
 export const BackgroundRequest = Schema.Union([
@@ -56,11 +56,11 @@ export const OpenOptionsResponse = Schema.Union([
 export type OpenOptionsResponse = typeof OpenOptionsResponse.Type;
 
 export const OPEN_OPTIONS_REQUEST: typeof OpenOptionsRequest.Type = {
-  type: "web-annotate/open-options",
+  type: "tunjuk/open-options",
 };
 
 export const CAPTURE_REQUEST: typeof CaptureRequest.Type = {
-  type: "web-annotate/capture-visible-tab",
+  type: "tunjuk/capture-visible-tab",
 };
 
 export const decodeBackgroundRequest = Schema.decodeUnknownOption(BackgroundRequest);

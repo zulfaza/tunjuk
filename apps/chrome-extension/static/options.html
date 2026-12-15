@@ -2,7 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Web Annotate options</title>
+    <title>Tunjuk options</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/32.png" />
     <style>
       /* The same tokens as the annotate panel (src/content.ts): a blue-grey surface, thin
          translucent borders, small radii, and blue for the current choice. */
@@ -38,6 +39,7 @@
       }
       /* The dialog in chrome://extensions is about this wide; a full tab keeps the same width. */
       form {
+        margin-top: 16px;
         max-width: 480px;
       }
       fieldset {
@@ -133,6 +135,7 @@
     </style>
   </head>
   <body>
+    <img src="logo.svg" alt="Tunjuk" height="24" />
     <form id="settings">
       <fieldset>
         <legend>Copy annotations for</legend>

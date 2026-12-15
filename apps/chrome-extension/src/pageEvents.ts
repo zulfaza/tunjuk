@@ -4,6 +4,6 @@
  */
 
 /** The content script marks the target with this attribute; its value is the request id. */
-export const PAGE_TARGET_ATTRIBUTE = "data-web-annotate-target";
-export const PAGE_REQUEST_EVENT = "web-annotate:element-context-request";
-export const PAGE_RESPONSE_EVENT = "web-annotate:element-context-response";
+export const PAGE_TARGET_ATTRIBUTE = "data-tunjuk-target";
+export const PAGE_REQUEST_EVENT = "tunjuk:element-context-request";
+export const PAGE_RESPONSE_EVENT = "tunjuk:element-context-response";

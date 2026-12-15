@@ -15,7 +15,7 @@ export const opencodeOutput: Output = {
   destination: "opencode",
   icon: "agents/opencode.svg",
   description:
-    "A Markdown prompt, text only. The screenshot is saved to Downloads/web-annotate, and the prompt gives its path.",
+    "A Markdown prompt, text only. The screenshot is saved to Downloads/tunjuk, and the prompt gives its path.",
   copy: (request) => {
     const { text, note } = promptWithSavedScreenshot(request);
     return {

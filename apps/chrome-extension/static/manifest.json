@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Web Annotate",
+  "name": "Tunjuk",
   "version": "0.1.0",
   "description": "Annotate a page and copy the result for T3 Code, Claude Code, Codex or opencode.",
   "minimum_chrome_version": "116",
@@ -9,7 +9,13 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Annotate this page"
+    "default_title": "Tunjuk — Annotate this page",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
   },
   "commands": {
     "_execute_action": {
@@ -25,9 +31,15 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["agents/*.svg"],
+      "resources": ["agents/*.svg", "icons/32.png"],
       "matches": ["<all_urls>"],
       "use_dynamic_url": true
     }
-  ]
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
 }

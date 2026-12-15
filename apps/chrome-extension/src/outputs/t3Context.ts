@@ -27,7 +27,7 @@ const TRUNCATION_MARKER = "\n… truncated …";
 const KIND = "preview-annotation";
 
 /** Any non-empty id passes; T3 does not check it for preview annotations. */
-export const CLIPBOARD_SOURCE_ENVIRONMENT_ID = "web-annotate-extension";
+export const CLIPBOARD_SOURCE_ENVIRONMENT_ID = "tunjuk-extension";
 
 export interface PreviewAnnotationContextRecord {
   readonly version: 1;

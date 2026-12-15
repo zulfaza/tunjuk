@@ -8,7 +8,7 @@ import { getElementContext } from "react-grab/primitives";
 
 import { PAGE_REQUEST_EVENT, PAGE_RESPONSE_EVENT, PAGE_TARGET_ATTRIBUTE } from "./pageEvents.ts";
 
-const INSTALLED = Symbol.for("web-annotate.page-world");
+const INSTALLED = Symbol.for("tunjuk.page-world");
 
 async function answer(requestId: string): Promise<void> {
   const element = document.querySelector(`[${PAGE_TARGET_ATTRIBUTE}="${CSS.escape(requestId)}"]`);

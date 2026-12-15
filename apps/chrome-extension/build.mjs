@@ -7,6 +7,7 @@ const watch = process.argv.includes("--watch");
 await rm("dist", { recursive: true, force: true });
 await mkdir("dist", { recursive: true });
 await cp("static", "dist", { recursive: true });
+await cp("../website/logo.svg", "dist/logo.svg");
 
 /** @type {import("esbuild").BuildOptions} */
 const options = {
