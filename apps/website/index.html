@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tunjuk</title>
+    <title>Tunjuk | Web annotations for coding agents</title>
     <link rel="icon" href="favicon.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any" />
     <meta property="og:type" content="website" />
@@ -23,208 +23,188 @@
       name="description"
       content="Annotate any web page and paste the result into your coding agent."
     />
-    <style>
-      /* The same tokens as the extension's panel: square corners, gray on near-black. */
-      :root {
-        --bg: #141416;
-        --panel: #1b1b1e;
-        --raised: #232327;
-        --ink: #e4e4e7;
-        --sub: #9d9da6;
-        --line: #2e2e33;
-        --accent: #88baff;
-        --button: #c9c9ce;
-        --button-ink: #18181b;
-        --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-        color-scheme: dark;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font: 16px/24px var(--font);
-      }
-      main {
-        max-width: 880px;
-        margin: 0 auto;
-        padding: 64px 16px 96px;
-      }
-      h1 {
-        margin: 48px 0 16px;
-        font-size: clamp(32px, 6vw, 48px);
-        line-height: 1.1;
-        letter-spacing: -0.02em;
-      }
-      .lead {
-        max-width: 600px;
-        margin: 0;
-        color: var(--sub);
-        font-size: 18px;
-        line-height: 28px;
-      }
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 32px;
-      }
-      .button {
-        display: inline-flex;
-        align-items: center;
-        height: 40px;
-        padding: 0 16px;
-        border: 1px solid var(--line);
-        color: var(--ink);
-        text-decoration: none;
-        font-weight: 500;
-      }
-      .button.primary {
-        background: var(--button);
-        border-color: var(--button);
-        color: var(--button-ink);
-      }
-      .button:hover {
-        background: var(--raised);
-      }
-      .button.primary:hover {
-        background: #b9b9bf;
-      }
-      h2 {
-        margin: 80px 0 24px;
-        font-size: 14px;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--sub);
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 1px;
-        background: var(--line);
-        border: 1px solid var(--line);
-      }
-      .cell {
-        background: var(--panel);
-        padding: 20px;
-      }
-      .cell b {
-        display: block;
-        margin-bottom: 8px;
-      }
-      .cell p {
-        margin: 0;
-        color: var(--sub);
-        font-size: 14px;
-        line-height: 20px;
-      }
-      .num {
-        display: inline-grid;
-        place-items: center;
-        min-width: 22px;
-        height: 22px;
-        margin-bottom: 12px;
-        background: var(--button);
-        color: var(--button-ink);
-        font: 600 12px/1 var(--font);
-      }
-      ol {
-        margin: 0;
-        padding-left: 20px;
-        color: var(--sub);
-      }
-      ol li {
-        margin-bottom: 8px;
-      }
-      code {
-        font: 14px var(--mono);
-        color: var(--ink);
-        background: var(--raised);
-        padding: 2px 6px;
-      }
-      footer {
-        margin-top: 80px;
-        padding-top: 24px;
-        border-top: 1px solid var(--line);
-        color: var(--sub);
-        font-size: 14px;
-      }
-    </style>
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="demo.js"></script>
   </head>
   <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="github" viewBox="0 0 16 16">
+        <path
+          fill="currentColor"
+          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <img src="logo.svg#light" alt="Tunjuk" width="111" height="30" />
+      <nav><a href="#demo">Demo</a><a href="#agents">Agents</a><a href="#install">Install</a></nav>
+      <a class="github" href="https://github.com/zulfaza/tunjuk"
+        ><svg width="20" height="20" aria-hidden="true"><use href="#github" /></svg>GitHub</a
+      >
+    </header>
     <main>
-      <header>
-        <img src="logo.svg" alt="Tunjuk" width="118" height="32" />
-      </header>
-
-      <h1>Point at the page. Tell your agent what to change.</h1>
-      <p class="lead">
-        A Chrome extension. Select elements or mark areas on any page, write a comment, and paste
-        the result into your coding agent: with the screenshot, the selector, the HTML, the styles
-        and the React source file.
-      </p>
-      <div class="actions">
-        <a class="button primary" href="#install">Install</a>
-        <a class="button" href="#agents">Supported agents</a>
-      </div>
-
-      <h2>How it works</h2>
-      <div class="grid">
-        <div class="cell">
-          <span class="num">1</span>
-          <b>Select</b>
-          <p>Press Option+Shift+A. Click an element, or drag to mark an area. Shift adds more.</p>
+      <div class="intro">
+        <h1>Point at the page.<br />Tell your agent what to change.</h1>
+        <p>
+          Mark elements in Chrome. Send your comments, screenshots and element details in one paste.
+        </p>
+        <div class="actions">
+          <a class="primary" href="#install">Install for Chrome</a>
+          <a href="#demo"
+            ><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <path d="M8 6v8l6-4z" fill="currentColor" /></svg
+            >Watch demo</a
+          >
         </div>
-        <div class="cell">
-          <span class="num">2</span>
-          <b>Comment</b>
+      </div>
+      <figure id="demo">
+        <tunjuk-demo aria-describedby="description">
+          <template shadowrootmode="open">
+            <link rel="stylesheet" href="demo.css" />
+            <div class="stage" aria-hidden="true" inert>
+              <div class="canvas">
+                <header>
+                  <strong>◒ Orbit</strong><b>Overview</b><span>Reports</span>Customers<i>JD</i>
+                </header>
+                <div class="title">Analytics<button>Export report</button></div>
+                <div class="cards">
+                  <article>
+                    <div class="heading">
+                      Visitors
+                      <button class="range" data-tag="button#date-range" data-pin="1">
+                        Last 7 days　⌄
+                      </button>
+                    </div>
+                    <div class="value">12,486 <small>↗ 18%</small></div>
+                    <div class="chart" data-tag="article#visits" data-pin="2">
+                      <span style="height: 41%" data-day="Mon"></span
+                      ><span style="height: 68%" data-day="Tue"></span>
+                      <span style="height: 52%" data-day="Wed"></span
+                      ><span style="height: 89%" data-day="Thu"></span>
+                      <span style="height: 62%" data-day="Fri"></span
+                      ><span style="height: 98%" data-day="Sat"></span>
+                      <span style="height: 78%" data-day="Sun"></span>
+                    </div>
+                  </article>
+                  <article>
+                    <div class="heading">Page views</div>
+                    <div class="value">24,203</div>
+                  </article>
+                </div>
+                <div class="panel">
+                  <div class="tools">
+                    <img src="favicon.png" width="16" height="16" alt="" />
+                    T3 Code <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                    <span class="count">0</span>
+                    <button class="copy">
+                      <svg viewBox="0 0 24 24">
+                        <rect x="8" y="8" width="14" height="14" rx="2" />
+                        <path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2" /></svg
+                      ><span>Copy</span>
+                    </button>
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+                    <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
+                  </div>
+                  <div class="row" hidden>
+                    <div class="shot"><sup>1</sup></div>
+                    <div><code>#date-range</code><span>Add a custom date range.</span></div>
+                  </div>
+                  <div class="row" hidden>
+                    <div class="shot"><sup>2</sup></div>
+                    <div><code>#visits</code><span>Show the count above each bar.</span></div>
+                  </div>
+                  <div class="composer">
+                    <div class="selection">
+                      <div class="slot"><sup>1</sup></div>
+                      <div>
+                        <b>Select an element or drag an area</b><span>Shift-click adds more.</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <div class="comment"></div>
+                      <div class="bar">
+                        Clear<button class="add">
+                          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>Add another
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="toast" hidden>
+                  2 annotations copied. Paste into the T3 Code composer.
+                </div>
+                <svg class="cursor" width="24" height="30" viewBox="0 0 24 30">
+                  <path
+                    d="M2 2L21 17L12 18L8 26Z"
+                    fill="#15171b"
+                    stroke="white"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+            <button class="play" aria-label="Play demo"></button>
+          </template>
+        </tunjuk-demo>
+        <figcaption id="description" class="sr-only">
+          Select the date menu and request a custom date range. Click Add another. Select the chart
+          and request a count above each bar. Click Add another, then Copy all 2. Paste into T3
+          Code.
+        </figcaption>
+      </figure>
+      <section>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <strong>Select</strong>Click Tunjuk in the Chrome toolbar. Click an element or drag to
+            mark an area. Hold Shift to select more.
+          </li>
+          <li>
+            <strong>Comment</strong>Describe the change. For example, “Add a custom date range.” Use
+            <b>Add another</b> to mark a second change.
+          </li>
+          <li>
+            <strong>Copy and paste</strong>Select your agent in the panel. Click <b>Copy</b> or
+            <b>Copy all</b>. Paste the result into your agent.
+          </li>
+        </ol>
+      </section>
+      <section class="details" id="agents">
+        <h2>Supported agents</h2>
+        <div>
+          <p><strong>T3 Code</strong> gets an annotation chip for each comment and a screenshot.</p>
           <p>
-            Write what should change. Add more annotations; each one gets a number and a screenshot.
+            <strong>Claude Code, Codex and opencode</strong> get a Markdown prompt with the path to
+            the screenshot in <code>Downloads/tunjuk/</code>.
           </p>
         </div>
-        <div class="cell">
-          <span class="num">3</span>
-          <b>Paste</b>
-          <p>
-            Click Copy, then paste into your agent. It gets the comments, the element details and
-            the screenshots.
-          </p>
-        </div>
-      </div>
-
-      <h2 id="agents">Supported agents</h2>
-      <div class="grid">
-        <div class="cell">
-          <b>T3 Code</b>
-          <p>Annotation chips and the screenshot, the same as T3's built-in browser.</p>
-        </div>
-        <div class="cell">
-          <b>Claude Code</b>
-          <p>A Markdown prompt. The screenshot is saved to disk, and the prompt gives its path.</p>
-        </div>
-        <div class="cell">
-          <b>Codex</b>
-          <p>A Markdown prompt. The screenshot is saved to disk, and the prompt gives its path.</p>
-        </div>
-        <div class="cell">
-          <b>opencode</b>
-          <p>A Markdown prompt. The screenshot is saved to disk, and the prompt gives its path.</p>
-        </div>
-      </div>
-
-      <h2 id="install">Install</h2>
-      <ol>
-        <li>Build the extension: <code>pnpm install</code>, then <code>pnpm build</code>.</li>
-        <li>Open <code>chrome://extensions</code> and turn on Developer mode.</li>
-        <li>Click Load unpacked and select <code>apps/chrome-extension/dist</code>.</li>
-        <li>Right-click the toolbar button, click Options, and select your agent.</li>
-      </ol>
-
-      <footer>Tunjuk. Works in Chrome 116 and later.</footer>
+      </section>
+      <section class="details" id="install">
+        <h2>Install Tunjuk</h2>
+        <ol>
+          <li>
+            Clone the <a href="https://github.com/zulfaza/tunjuk">GitHub repository</a>. In the
+            project folder, run <code>pnpm install</code> and then <code>pnpm build</code>.
+          </li>
+          <li>
+            Open <code>chrome://extensions</code> in Chrome 116 or later. Turn on
+            <b>Developer mode</b>.
+          </li>
+          <li>Click <b>Load unpacked</b> and select <code>apps/chrome-extension/dist</code>.</li>
+          <li>
+            Open a web page. Press <b>Option+Shift+A</b> on Mac or <b>Alt+Shift+A</b> on Windows or
+            Linux.
+          </li>
+        </ol>
+      </section>
     </main>
+    <footer>
+      <img src="logo.svg#light" alt="Tunjuk" width="96" height="26" />
+      <a class="github" href="https://github.com/zulfaza/tunjuk"
+        ><svg width="20" height="20" aria-hidden="true"><use href="#github" /></svg>GitHub</a
+      >
+    </footer>
   </body>
 </html>
